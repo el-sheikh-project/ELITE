@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إيليت | متجر الملابس والأحذية الفاخرة</title>
+    <meta name="description" content="اكتشف أحدث صيحات الموضة من الملابس والأحذية الكاجوال والكلاسيك بأسعار تنافسية.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+    <!-- Overlay for modals & cart -->
+    <div class="overlay" id="pageOverlay"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-shirt"></i>
+                <span>إيليت <strong class="text-gradient">للموضة</strong></span>
+            </a>
+            <nav class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#shop">أفضل المبيعات</a>
+                <a href="#about">الـعروض</a>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" id="openCartBtn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>أناقتك تبدأ من <span class="text-gradient">هنا</span></h1>
+            <p>تسوق أحدث التشكيلات من الملابس والأحذية التي صممت خصيصاً لتمنحك إطلالة فريدة، راحة لا مثيل لها، وجاذبية تخطف الأنظار.</p>
+            <div class="hero-actions">
+                <a href="#shop" class="btn btn-primary">تسوق المجموعة <i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#shop" class="btn btn-outline">اطلب الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shop Section -->
+    <main class="shop-section" id="shop">
+        <div class="container">
+            <div class="section-title">
+                <h2>أفضل المنتجات مبيعاً</h2>
+                <p>اكتشف التشكيلة الأكثر طلباً من عملائنا المميزين</p>
+                <div class="title-divider"></div>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="categories" id="categoriesFilter">
+                <button class="cat-btn active" data-filter="all">الكل</button>
+                <button class="cat-btn" data-filter="clothes">ملابس</button>
+                <button class="cat-btn" data-filter="shoes">أحذية</button>
+                <button class="cat-btn" data-filter="accessories">إكسسوارات</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Call to Action Banner -->
+    <section class="cta-banner">
+        <div class="container cta-content">
+            <h2>هل أنت مستعد لتجديد خزانتك؟</h2>
+            <p>خصم 20% على أول طلب لك باستخدام الرمز الترويجي. تصفح أحدث وأرقى الموديلات الآن!</p>
+            <a href="#shop" class="btn btn-primary btn-large">تسوق المجموعة الآن</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="about">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="#" class="logo footer-logo">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>إيليت <strong class="text-gradient">للموضة</strong></span>
+                </a>
+                <p>وجهتك الأولى للأزياء الراقية والأحذية العصرية. نتميز بجودة الخامات والأسعار المناسبة للجميع.</p>
+            </div>
+            <div class="footer-col">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#shop">أفضل المبيعات</a></li>
+                    <li><a href="#">سياسة الاسترجاع والتوصيل</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-col">
+                <h3>خدمة العملاء</h3>
+                <p><i class="fa-brands fa-whatsapp"></i> +201119894122</p>
+                <div class="social-links">
+                    <a href="https://wa.me/201119894122"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 إيليت للموضة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Product Details Modal (Quick View) -->
+    <div class="product-modal" id="productModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-grid">
+                <div class="modal-gallery">
+                    <img id="modalImg" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <span class="modal-category" id="modalCategory"></span>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <div class="modal-desc" id="modalDesc"></div>
+                    
+                    <div class="modal-options">
+                        <h4>اختر المقاس:</h4>
+                        <div class="size-selector" id="sizeSelector">
+                            <!-- Sizes injected via JS -->
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary modal-add-btn" id="modalAddToCartBtn">
+                        <i class="fa-solid fa-bag-shopping"></i> إضافة للسلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-cart" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Cart items injected via JS -->
+            <div class="empty-cart-msg">السلة فارغة حالياً</div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span class="total-price" id="cartTotalPrice">0 ج.م</span>
+            </div>
+            
+            <div class="checkout-form">
+                <h4>بيانات التوصيل</h4>
+                <input type="text" id="customerName" placeholder="الاسم الكريم" required>
+                <input type="text" id="customerAddress" placeholder="عنوان التوصيل بالكامل" required>
+                <button class="btn btn-whatsapp" id="checkoutBtn">
+                    <i class="fa-brands fa-whatsapp"></i> إتمام الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+</body>
+</html>

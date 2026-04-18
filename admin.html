@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم GreenHub</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background-color: #f4f6f8; }
+        .admin-nav {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .admin-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Login Screen */
+        #loginScreen {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* Dashboard Screen */
+        #dashboardScreen {
+            display: none;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 20px;
+        }
+
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .products-table th, .products-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .products-table th {
+            background-color: var(--bg-color);
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        .product-preview-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .logout-btn {
+            background-color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <h2 style="color: var(--primary-color); margin-bottom: 30px;">
+            <i class="fa-solid fa-lock"></i> تسجيل الدخول للإدارة
+        </h2>
+        <div class="form-group">
+            <label>اسم المستخدم</label>
+            <input type="text" id="username" class="form-control" placeholder="admin">
+        </div>
+        <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="password" class="form-control" placeholder="admin">
+        </div>
+        <p id="loginError" style="color: red; display: none; margin-bottom: 15px;">بيانات الدخول خاطئة!</p>
+        <button class="btn btn-primary" style="width: 100%" onclick="login()">دخول</button>
+        <br><br>
+        <a href="index.html" style="color: var(--text-light); text-decoration: underline;">العودة للمتجر</a>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen">
+        <div class="admin-nav">
+            <div class="container">
+                <h2><i class="fa-solid fa-gear"></i> لوحة تحكم GreenHub</h2>
+            </div>
+        </div>
+
+        <div class="container admin-container">
+            <div class="dashboard-header">
+                <h3>إضافة منتج جديد</h3>
+                <button class="btn logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+            </div>
+
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="pName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="pDesc" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group" style="display: flex; gap: 20px;">
+                    <div style="flex: 1;">
+                        <label>السعر (ج.م)</label>
+                        <input type="number" id="pPrice" class="form-control" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>القسم</label>
+                        <select id="pCat" class="form-control" required>
+                            <option value="seeds">بذور عضوية</option>
+                            <option value="tools">أدوات يد</option>
+                            <option value="irrigation">أنظمة ري</option>
+                            <option value="fertilizers">أسمدة زراعية</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة (URL)</label>
+                    <input type="url" id="pImg" class="form-control" placeholder="مثال: https://picsum.photos/seed/plant/500/500" required>
+                    <small style="color: var(--text-light); margin-top: 5px; display: inline-block;">يمكنك استخراج رابط صورة من جوجل أو استخدام Picsum</small>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> إضافة المنتج للمتجر</button>
+            </form>
+
+            <h3 style="margin-top: 50px; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
+                المنتجات الحالية المتوفرة بالمتجر
+            </h3>
+            
+            <div style="overflow-x: auto;">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>الاسم</th>
+                            <th>القسم</th>
+                            <th>السعر</th>
+                            <th>أكشن</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Rendered via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Load LocalStorage data -->
+    <script src="js/data.js"></script>
+    <script>
+        // --- Login Logic ---
+        function login() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            if(user === 'admin' && pass === 'admin') {
+                sessionStorage.setItem('greenhub_admin', 'true');
+                showDashboard();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('greenhub_admin');
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('dashboardScreen').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'block';
+            renderAdminProducts();
+        }
+
+        // Check if already logged in this session
+        if(sessionStorage.getItem('greenhub_admin') === 'true') {
+            showDashboard();
+        }
+
+        // --- Categories Map ---
+        const catMap = {
+            'seeds': 'بذور',
+            'tools': 'أدوات',
+            'irrigation': 'ري',
+            'fertilizers': 'أسمدة'
+        };
+
+        // --- Render Products Table ---
+        function renderAdminProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            
+            products.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${p.image}" class="product-preview-img"></td>
+                    <td>${p.name}</td>
+                    <td>${catMap[p.category]}</td>
+                    <td>${p.price} ج.م</td>
+                    <td><button class="delete-btn" onclick="deleteProduct(${p.id})"><i class="fa-solid fa-trash"></i> حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- Add Product Logic ---
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('pName').value;
+            const desc = document.getElementById('pDesc').value;
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const cat = document.getElementById('pCat').value;
+            const img = document.getElementById('pImg').value;
+            
+            // Generate unique ID
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            
+            const newProduct = {
+                id: newId,
+                name: name,
+                description: desc,
+                price: price,
+                category: cat,
+                image: img
+            };
+            
+            products.push(newProduct);
+            
+            // Save to localStorage
+            localStorage.setItem('greenhub_products', JSON.stringify(products));
+            
+            // Re-render and reset
+            renderAdminProducts();
+            this.reset();
+            alert('تمت إضافة المنتج بنجاح! سيظهر الآن في صفحة المتجر الرئيسية.');
+        });
+
+        // --- Delete Product Logic ---
+        function deleteProduct(id) {
+            if(confirm('هل أنت متأكد من رغبتك في حذف هذا المنتج؟')) {
+                const index = products.findIndex(p => p.id === id);
+                if(index > -1) {
+                    products.splice(index, 1);
+                    localStorage.setItem('greenhub_products', JSON.stringify(products));
+                    renderAdminProducts();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
